@@ -1,0 +1,40 @@
+name: Issue Triage Bot
+
+on:
+  issues:
+    types: [opened, edited]
+
+# Explicit least-privilege permissions. This matters especially on a PUBLIC
+# repo: anyone can open an issue and trigger this workflow, so the token
+# handed to the job should be scoped to exactly what triage_bot.py needs
+# and nothing more (no contents:write, no PR write, etc.).
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    # Defense in depth: confirm this is really the `issues` event and not
+    # something injected via workflow_run/pull_request_target style abuse.
+    if: github.event_name == 'issues'
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run Triage Script
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REPOSITORY: ${{ github.repository }}
+        run: python src/triage_bot.py

@@ -1,0 +1,66 @@
+# Triage rules for the Issue Labeler/Triage Bot
+# Edit this file to tune behavior without touching code.
+# All keyword matching is case-insensitive and matches on word boundaries.
+
+# --- Label rules ---
+# Each rule: if ANY keyword is found in title+body, apply the label.
+label_rules:
+  bug:
+    keywords: ["bug", "error", "exception", "crash", "traceback", "broken", "doesn't work", "not working", "fails", "failing"]
+  enhancement:
+    keywords: ["feature request", "enhancement", "suggestion", "would be nice", "feature:"]
+  documentation:
+    keywords: ["docs", "documentation", "readme", "typo", "wiki"]
+  question:
+    keywords: ["how do i", "how to", "question", "is it possible", "could someone explain"]
+  performance:
+    keywords: ["slow", "performance", "memory leak", "timeout", "latency", "lag"]
+  security:
+    keywords: ["security", "vulnerability", "cve", "exploit", "unauthorized", "injection"]
+  dependencies:
+    keywords: ["dependency", "upgrade package", "bump version", "outdated package"]
+
+# --- Priority rules ---
+# Checked in order; first match wins. Independent of label_rules.
+priority_rules:
+  - label: "priority: critical"
+    keywords: ["critical", "urgent", "production down", "data loss", "security vulnerability"]
+  - label: "priority: high"
+    keywords: ["high priority", "blocking", "regression"]
+  - label: "priority: low"
+    keywords: ["minor", "trivial", "cosmetic", "nice to have"]
+
+# --- Milestone rules ---
+# If a keyword matches, assign the given milestone (must already exist in the repo).
+milestone_rules:
+  - milestone: "Next Patch"
+    keywords: ["bug", "crash", "broken", "regression"]
+  - milestone: "Backlog"
+    keywords: ["feature request", "enhancement", "would be nice"]
+
+# --- Reviewer / assignee rules ---
+# If a keyword matches, request a review from / assign the listed GitHub usernames.
+# NOTE: a user can only be "requested for review" on a Pull Request, not an Issue.
+# For Issues, the bot will instead ADD these users as assignees (see script logic).
+reviewer_rules:
+  - reviewers: ["Vendetaaaa"]
+    keywords: ["security", "vulnerability", "cve"]
+  - reviewers: ["Vendetaaaa"]
+    keywords: ["critical", "production down"]
+
+# --- Stale / incomplete issue detection ---
+incomplete_issue:
+  min_body_length: 20
+  label: "needs-more-info"
+  comment: >
+    Thanks for opening this issue! It looks like the description might be missing
+    some details that would help us triage it (e.g. steps to reproduce, expected
+    vs. actual behavior, environment info). Could you add a bit more context?
+
+# --- Welcome behavior ---
+first_time_contributor:
+  label: "first-time-contributor"
+  comment: >
+    Thanks for opening your first issue here — welcome! 🎉 A maintainer will take
+    a look soon. In the meantime, please make sure you've included steps to
+    reproduce if this is a bug report.
