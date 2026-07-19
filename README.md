@@ -13,7 +13,7 @@ on GitHub Actions. On every issue `opened` or `edited` event, it:
   label and an automatic comment
 - Welcomes **first-time contributors** with a label + comment
 
-All rules live in [`config/triage_rules.yml`](config/triage_rules.yml) —
+All rules live in [`config/triage_rules.yml`](config/triage_rules.yml) -
 no code changes needed to retune keywords.
 
 ## Setup (this repo is public, read this first)
