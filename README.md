@@ -21,7 +21,7 @@ no code changes needed to retune keywords.
 1. **No extra secrets needed for same-repo triage.** GitHub automatically
    provides `secrets.GITHUB_TOKEN` to every workflow run, scoped to the repo
    the workflow lives in. The workflow requests only `issues: write` and
-   `contents: read` — see the `permissions:` block.
+   `contents: read` - see the `permissions:` block.
 
 2. **Why this matters on a public repo:** anyone on the internet can open
    an issue and trigger this workflow. That's expected and fine, the
@@ -62,6 +62,6 @@ any network access or token.
 - **NLP instead of keywords:** swap `matches_any()` in `src/triage_bot.py`
   for a call to a classifier (e.g. a small zero-shot model or an LLM call).
   The rest of the pipeline (label/milestone/assignee application) doesn't
-  need to change — only the function that decides *which* labels match.
+  need to change - only the function that decides *which* labels match.
 - **More events:** the workflow currently listens for `opened` and
   `edited`. You could add `reopened` if you want re-triage on reopen.
